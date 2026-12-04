@@ -42,6 +42,9 @@
 - 自定义键位分组
 
 
+全局配置位于 `lua/keymap.lua` .
+
+
 ## 全局自动命令
 
 为系统添加自动命令, 自动处理事务:
@@ -53,3 +56,8 @@
 - 移除 "No Name" buffer
 - 使用独立窗口显示帮助信息(Help Info)
 - 配置 `autoread`
+
+
+全局配置位于 `lua/autocmds.lua`
+
+
