@@ -24,6 +24,9 @@ require("lazy").setup({
 	spec = {
     -- 在此处加入需要引入的插件目录
     -- eg. { import = "plugins.ui" }
+
+    -- UI相关插件
+    { import = "plugins.ui" }
   },
 	ui = {
 		border = "rounded",

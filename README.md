@@ -77,3 +77,15 @@ Neovim 自 `0.12` 版本提供了内置的插件管理 __vim.pack__, 但 `vim.pa
 
 配置文件位于 `lua/lazy_setup.lua`
 
+
+### 界面扩展插件
+
+方案使用以下插件以提升系统界面交互效果:
+
+- `catppuccin/nvim` : 全局 Catppuccin Mocha 配色主题
+- `bufferline.nvim` : Buffer 标签栏
+- `lualine.nvim` : 底部状态栏
+- `dropbar.nvim` : 与 IDE 同款的面包屑(breadcrumbs)导航栏
+
+
+上述插件位于 `lua/plugins/ui/*` 目录内.
