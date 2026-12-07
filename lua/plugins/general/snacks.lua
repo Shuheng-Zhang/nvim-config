@@ -1,5 +1,12 @@
 -- ================================
--- 通用功能集合
+-- 独立UI增强组件集合:
+--
+-- 系统通知(Notifier -> vim.notify)
+-- 输入(Input -> vim.ui.input)
+-- 选择器(Selector -> vim.ui.select)
+-- Dashboard
+-- 终端(Terminal, vim.terminal)
+-- 文件浏览(Explorer -> :Ntree)
 -- ================================
 
 return {
@@ -22,7 +29,7 @@ return {
 					underline = true,
 				},
 			},
-      lazygit = { enabled = true },
+      lazygit = { enabled = true }, -- LazyGit, 需要在宿主机安装 LazyGit
 			notifier = { enabled = true }, -- 接管并美化 vim.notify
 			picker = { enabled = true }, -- 智能选择器
       terminal = { enabled = true }, -- 终端面板
