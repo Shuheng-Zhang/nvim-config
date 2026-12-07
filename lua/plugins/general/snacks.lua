@@ -95,9 +95,31 @@ return {
 			{
 				"<leader><leader>",
 				function()
-					Snacks.picker.smart()
+          local uv = vim.uv or vim.loop
+          local util = Snacks.picker.util
+          local unique_file = require("snacks.picker.transform").unique_file
+
+					Snacks.picker.smart({
+            filter = {
+              -- 只显示当前项目根目录下的内容
+              cwd = true
+            },
+            transform = function(item, ctx)
+              -- 过滤目录
+              -- item 的值是一个路径,
+              -- 需要额外的处理后再进行条件判断
+              local path = util.path(item)
+              local stat = path and uv.fs_stat(path)
+              if item.dir or (stat and stat.type == "directory") then
+                return false
+              end
+
+              -- 使用内置去重过滤
+              return unique_file(item, ctx)
+            end
+          })
 				end,
-				desc = "Find Files(Smart)",
+				desc = "Smart Finder",
 			},
 			{
 				"<leader>fw",
