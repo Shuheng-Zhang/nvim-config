@@ -28,6 +28,7 @@ require("lazy").setup({
     -- UI相关插件
     { import = "plugins.ui" },
     { import = "plugins.general" },
+    { import = "plugins.misc" },
   },
 	ui = {
 		border = "rounded",

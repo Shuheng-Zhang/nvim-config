@@ -118,3 +118,11 @@ Neovim 自 `0.12` 版本提供了内置的插件管理 __vim.pack__, 但 `vim.pa
 > 结合上述对消息系统的划分, 将通知系统的功能交由 `snacks.nvim(Notifier)` , 由 `noice.nvim` 处理 `UI Events` 等其他 `snacks.nvim` 不负责的部分(vim.ui.input, vim.ui.select 等)是社区推荐做法. 
 >
 
+
+### 杂项
+
+方案集成以下杂项功能, 按需要选用:
+
+- `vim-tmux-navigator` : 支持在 Vim/Neovim 和 Tmux 的窗口间跳转, 插件同时会接管 Vim/Neovim 的窗口间跳转
+
+
