@@ -89,3 +89,32 @@ Neovim 自 `0.12` 版本提供了内置的插件管理 __vim.pack__, 但 `vim.pa
 
 
 上述插件位于 `lua/plugins/ui/*` 目录内.
+
+
+### 通用功能扩展
+
+方案使用以下插件扩展系统通用功能:
+
+- `better-esc.nvim` : 使用 `jj` 或 `jk` 快捷键快速从 __INSERT__ 模式切换到 __NORMAL__ 模式
+- `git 集成` : 整合 `gitsign.nvim` 和 `diffview.nvim` 插件, 提供流畅的 Git 功能交互
+- `noice.nivm` : 增强 `命令行交互(cmdline)` 、`补全弹出菜单(popup_menu)` 和 `消息系统(UI Event)` 的 UI 和交互效果
+- `oil.nvim` : 提供 VIM-liked 模式的文件管理器
+- `snacks.nvim` : 组件化的UI增强功能, 包括但不限于 `输入系统(vim.ui.input/vim.ui.select)` , `通知系统(vim.notify)` , `UI效果` , `文件管理器` 等功能
+- `which-key.nvim` : 键位辅助提示
+
+
+上述插件位于 `lua/plugins/general/*` 目录内.
+
+> 💡 INFO:
+>
+> 在 Neovim 中, 有多套不同的消息交互机制:
+> 
+> - 输入系统(Inputs): Neovim 向用户询问并等待用户回答. 常见接口有 `vim.ui.input` , `vim.ui.select` 等 
+> - 通知系统(vim.notify): Neovim __主动__ 向用户发送一条消息, 不需要用户回应, 对应接口为 `vim.notify`
+> - 事件系统(UI Events): Neovim 将自身发生的 UI 状态变化通知到 UI 组件, 由 UI 组件决定如何显示
+>
+> 插件 `noice.nvim` 和 `snacks.nvim(Notifier)` 均提供了对 `通知系统(vim.notify)` 的介入, 同时启用两者的功能会导致冲突.
+>
+> 结合上述对消息系统的划分, 将通知系统的功能交由 `snacks.nvim(Notifier)` , 由 `noice.nvim` 处理 `UI Events` 等其他 `snacks.nvim` 不负责的部分(vim.ui.input, vim.ui.select 等)是社区推荐做法. 
+>
+

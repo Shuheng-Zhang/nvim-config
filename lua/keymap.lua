@@ -60,12 +60,12 @@ end, { desc = "Toggle whitespace chars" })
 local M = {}
 
 M.key_groups = {
-  { "<leader>b", { desc = "[B]uffer" } },
-  { "<leader>d", { desc = "[D]ebug" } },
-  { "<leader>f", { desc = "[F]inder" } },
-  { "<leader>l", { desc = "[L]anguage Supports" } },
-  { "<leader>t", { desc = "[T]erminal" } },
-  { "<leader>u", { desc = "[U]I" } },
+  { "<leader>b", group = "[B]uffer", icon = " " },
+  { "<leader>d", group = "[D]ebug" , icon = " " },
+  { "<leader>f", group = "[F]inder", icon = " " },
+  { "<leader>l", group = "[L]anguage Supports", icon = "󱐋 " },
+  { "<leader>t", group = "[T]erminal", icon = " " },
+  { "<leader>u", group = "[U]I", icon = " " },
 }
 
 return M
