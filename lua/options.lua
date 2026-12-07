@@ -36,6 +36,10 @@ opt.relativenumber = true
 opt.list = false
 opt.listchars = { tab = "→ ", trail = "·", nbsp = "␣" }
 
+-- 配置 EOB(End of Buffer) 标记
+-- 该标记用于文件结束位置后的空白行
+opt.fillchars:append({ eob = " " })
+
 -- 默认缩进
 opt.expandtab = true
 opt.tabstop = 2
