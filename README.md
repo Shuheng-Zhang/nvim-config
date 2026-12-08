@@ -103,7 +103,8 @@ Neovim 自 `0.12` 版本提供了内置的插件管理 **vim.pack**, 但 `vim.pa
 >
 > 插件 `noice.nvim` 和 `snacks.nvim(Notifier)` 均提供了对 `通知系统(vim.notify)` 的介入, 同时启用两者的功能会导致冲突.
 >
-> 结合上述对消息系统的划分, 将通知系统的功能交由 `snacks.nvim(Notifier)` , 由 `noice.nvim` 处理 `UI Events` 等其他 `snacks.nvim` 不负责的部分(vim.ui.input, vim.ui.select 等)是社区推荐做法.
+> 结合上述对消息系统的划分, 将通知系统的功能交由 `snacks.nvim(Notifier)` ,
+> 由 `noice.nvim` 处理 `UI Events` 等其他 `snacks.nvim` 不负责的部分(vim.ui.input, vim.ui.select 等)是社区推荐做法.
 
 ### 编辑器功能扩展
 
