@@ -223,14 +223,6 @@ return {
 				end,
 				desc = "Close buffer",
 			},
-			-- Git, LazyGit
-			{
-				"<leader>tg",
-				function()
-					Snacks.lazygit()
-				end,
-				desc = "Toggle LazyGit",
-			},
 			-- snacks.words
 			{
 				"]w",
