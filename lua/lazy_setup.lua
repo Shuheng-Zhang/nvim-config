@@ -29,6 +29,7 @@ require("lazy").setup({
     { import = "plugins.ui" },
     { import = "plugins.general" },
     { import = "plugins.editor" },
+    { import = "plugins.lsp" },
     { import = "plugins.misc" },
   },
 	ui = {
