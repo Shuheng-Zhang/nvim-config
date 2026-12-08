@@ -84,8 +84,8 @@ Neovim 自 `0.12` 版本提供了内置的插件管理 **vim.pack**, 但 `vim.pa
 
 方案使用以下插件扩展系统通用功能:
 
-- `better-esc.nvim` : 使用 `jj` 或 `jk` 快捷键快速从 **INSERT** 模式切换到 **NORMAL** 模式
-- `git 集成` : 整合 `gitsign.nvim` 和 `diffview.nvim` 插件, 提供流畅的 Git 功能交互
+- `better-escape.nvim` : 使用 `jj` 或 `jk` 快捷键快速从 **INSERT** 模式切换到 **NORMAL** 模式
+- `git 集成` : 整合 `gitsigns.nvim` 和 `diffview.nvim` 插件, 提供流畅的 Git 功能交互
 - `noice.nivm` : 增强 `命令行交互(cmdline)` 、`补全弹出菜单(popup_menu)` 和 `消息系统(UI Event)` 的 UI 和交互效果
 - `oil.nvim` : 提供 VIM-liked 模式的文件管理器
 - `snacks.nvim` : 组件化的UI增强功能, 包括但不限于 `输入系统(vim.ui.input/vim.ui.select)` , `通知系统(vim.notify)` , `UI效果` , `文件管理器` 等功能
@@ -126,6 +126,12 @@ Neovim 自 `0.12` 版本提供了内置的插件管理 **vim.pack**, 但 `vim.pa
 > 2. `代码大纲(outline)` 依赖 LSP 解析支持, 请务必正确地安装并配置相应的 LSP 服务.
 
 相关插件位于 `lua/plugins/editor/*` 目录内.
+
+### 自定义文件类型
+
+方案可以在 `lua/filetype.lua` 配置文件中按需要自定义文件类型.
+
+当前对 `docker-compose.yaml` 定义了一系列对应的文本类型和匹配式, 以使对应的 LSP 能够正常工作.
 
 ### LSP 支持
 
