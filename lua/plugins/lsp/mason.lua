@@ -15,7 +15,7 @@ return {
 			{
 				"mason-org/mason.nvim",
 				cmd = { "Mason" },
-				-- event = { "BufReadPre" },
+				event = { "BufReadPre" },
 				opts = {
 					ui = {
 						icons = {
@@ -78,4 +78,3 @@ return {
 		},
 	},
 }
-
