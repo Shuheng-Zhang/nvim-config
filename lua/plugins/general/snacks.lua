@@ -15,27 +15,27 @@ return {
 		priority = 1000,
 		lazy = false,
 		opts = {
-      -- ---------- 文件系统 ----------
+			-- ---------- 文件系统 ----------
 			bigfile = { enabled = true }, -- 大文件处理, 如停用 LSP 支持等
 			quickfile = { enabled = true }, -- 快速文件渲染
 
-      -- ---------- 界面功能 ----------
-      animate = { enabled = true }, -- 显示动画效果
+			-- ---------- 界面功能 ----------
+			animate = { enabled = true }, -- 显示动画效果
 			dashboard = { enabled = true }, -- 显示 Dashboard
-      explorer = { enabled = true}, -- 文件浏览器
+			explorer = { enabled = true }, -- 文件浏览器
 			input = { enabled = true }, -- 接管并美化 vim.ui.input
 			indent = { -- 显示缩进参考线与作用域
 				scope = {
 					underline = true,
 				},
 			},
-      lazygit = { enabled = true }, -- LazyGit, 需要在宿主机安装 LazyGit
+			lazygit = { enabled = true }, -- LazyGit, 需要在宿主机安装 LazyGit
 			notifier = { enabled = true }, -- 接管并美化 vim.notify
 			picker = { enabled = true }, -- 智能选择器
-      terminal = { enabled = true }, -- 终端面板
+			terminal = { enabled = true }, -- 终端面板
 
-      -- ---------- 编辑器增强 ----------
-      dim = { enabled = true }, -- 高对比度作用域
+			-- ---------- 编辑器增强 ----------
+			dim = { enabled = true }, -- 高对比度作用域
 			scroll = { enabled = true }, -- 平滑滚动
 			scope = { enabled = true }, -- 基于 TreeSitter 或缩进的作用域检测
 			statuscolumn = { -- 更好的状态列
@@ -45,24 +45,30 @@ return {
 			words = { enabled = true }, -- 自动显示 LSP 引用, 快速跳转
 		},
 		keys = {
-      -- Explorer
-      {
-        "<leader>e",
-        function() Snacks.explorer() end,
-        desc = "File Explorer"
-      },
-      -- Lazygit
-      {
-        "<leader>tg",
-        function() Snacks.lazygit() end,
-        desc = "LazyGit"
-      },
-      -- Terminal
-      {
-        "<leader>tt",
-        function() Snacks.terminal.toggle() end,
-        desc = "Terminal"
-      },
+			-- Explorer
+			{
+				"<leader>e",
+				function()
+					Snacks.explorer()
+				end,
+				desc = "File Explorer",
+			},
+			-- Lazygit
+			{
+				"<leader>tg",
+				function()
+					Snacks.lazygit()
+				end,
+				desc = "LazyGit",
+			},
+			-- Terminal
+			{
+				"<leader>tt",
+				function()
+					Snacks.terminal.toggle()
+				end,
+				desc = "Terminal",
+			},
 			-- Finder
 			{
 				"<leader>ff",
@@ -95,29 +101,29 @@ return {
 			{
 				"<leader><leader>",
 				function()
-          local uv = vim.uv or vim.loop
-          local util = Snacks.picker.util
-          local unique_file = require("snacks.picker.transform").unique_file
+					local uv = vim.uv or vim.loop
+					local util = Snacks.picker.util
+					local unique_file = require("snacks.picker.transform").unique_file
 
 					Snacks.picker.smart({
-            filter = {
-              -- 只显示当前项目根目录下的内容
-              cwd = true
-            },
-            transform = function(item, ctx)
-              -- 过滤目录
-              -- item 的值是一个路径,
-              -- 需要额外的处理后再进行条件判断
-              local path = util.path(item)
-              local stat = path and uv.fs_stat(path)
-              if item.dir or (stat and stat.type == "directory") then
-                return false
-              end
+						filter = {
+							-- 只显示当前项目根目录下的内容
+							cwd = true,
+						},
+						transform = function(item, ctx)
+							-- 过滤目录
+							-- item 的值是一个路径,
+							-- 需要额外的处理后再进行条件判断
+							local path = util.path(item)
+							local stat = path and uv.fs_stat(path)
+							if item.dir or (stat and stat.type == "directory") then
+								return false
+							end
 
-              -- 使用内置去重过滤
-              return unique_file(item, ctx)
-            end
-          })
+							-- 使用内置去重过滤
+							return unique_file(item, ctx)
+						end,
+					})
 				end,
 				desc = "Smart Finder",
 			},
@@ -243,4 +249,3 @@ return {
 		},
 	},
 }
-
