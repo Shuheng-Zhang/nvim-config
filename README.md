@@ -117,6 +117,7 @@ Neovim 自 `0.12` 版本提供了内置的插件管理 **vim.pack**, 但 `vim.pa
 - 使用 `blink.cmp` 作为自动完成(Auto-Completion) 实现
 - 使用 `blink-pairs` 实现自动符号匹配(Auto-Pairs)
 - 使用 `flash.nvim` 提供字符级别的快速查找和跳转能力
+- 使用 `render-markdown.nivm` 增强 `Markdown` 类型文本内容的渲染显示效果
 
 > ⚠️ 注意:
 >
