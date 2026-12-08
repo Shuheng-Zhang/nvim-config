@@ -11,6 +11,7 @@ end
 -- ---------- 全局配置 ----------
 
 require("options")
+require("filetype")
 require("autocmds")
 require("keymap")
 
