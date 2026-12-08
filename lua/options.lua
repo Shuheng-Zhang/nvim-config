@@ -109,9 +109,12 @@ vim.schedule(function()
 	vim.opt.clipboard = "unnamedplus"
 end)
 
+-- 配置折叠视图
+-- 折叠视图存储折叠,光标和目录
+opt.viewoptions = { "folds", "cursor", "curdir" }
+
 -- 会话持久化内容(LazyVim 同款 + folds)
 opt.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" }
-
 
 -- 全局诊断(Diagnostic)配置
 local diagnostic_icons = {
