@@ -119,6 +119,27 @@ Neovim 自 `0.12` 版本提供了内置的插件管理 __vim.pack__, 但 `vim.pa
 >
 
 
+### 编辑器功能扩展
+
+方案为以下编辑功能进行了扩展:
+
+- 使用 `todo-comments.nvim` 增强 TODOs(TODO, BUG, FIX, NOTE, TEST, PREF 等) 标识的注释渲染效果; 使用 `ts-comments.nvim` 增强 Neovim 对各种开发语言的注释的解释能力
+- 使用 `outline.nvim` 实现代码大纲侧边栏
+- 使用 `nvim-treesitter` 扩展 Neovim 集成的 Tree-sitter 功能, `nvim-treesitter` 提供 Parser 和 Query 的管理(自动安装, 更新, 删除等); 使用 `nvim-treesitter-textobjects` 实现增强文本对象处理能力; 使用 `nvim-treesitter-context` 实现增强源码上下文能力
+- 使用 `LuaSnip` 实现的代码片段引擎, 允许自定义代码片段
+- 使用 `nvim-ufo.nvim` 增强 Neovim 对代码折叠的支持
+- 使用 `blink.cmp` 作为自动完成(Auto-Completion) 实现
+- 使用 `blink-pairs` 实现自动符号匹配(Auto-Pairs)
+- 使用 `flash.nvim` 提供字符级别的快速查找和跳转能力 
+
+> ⚠️ 注意:
+>
+> 1. `代码折叠` 功能默认使用 __LSP__ 提供能力, 回退使用 Tree-sitter , 为了更好的使用体验, 请务必正确地安装并配置相应的 LSP 服务.
+>
+> 2. `代码大纲(outline)` 依赖 LSP 解析支持, 请务必正确地安装并配置相应的 LSP 服务. 
+>
+
+
 ### 杂项
 
 方案集成以下杂项功能, 按需要选用:
