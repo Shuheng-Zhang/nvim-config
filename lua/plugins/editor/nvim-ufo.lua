@@ -115,7 +115,43 @@ return {
         return newVirtText
       end
 
+      --- 自定义 FoldingProvider: 优先尝试 LSP, 否则回退到 Treesitter
+      ---
+      --- nvim-ufo 只允许两个 Provider, 要实现 LSP -> Treesitter -> indent,
+      --- 需要将 LSP 和 Treesitter 合并为一个, 以满足 nvim-ufo 的要求
+      local function folding_provider_lsp_then_treesitter(bufnr)
+        return require("async")(function()
+          -- Level 1: 优先尝试 LSP 折叠
+          local ok, ranges = pcall(await, require("ufo.provider.lsp").getFolds(bufnr))
+          if not ok then
+            ranges = nil
+          end
+
+          -- Level 2: 次级尝试 Treesitter 折叠
+          if not ranges or #ranges == 0 then
+            local ts = require("ufo.provider.treesitter")
+            local ok, ts_ranges = pcall(ts.getFolds, bufnr)
+            ranges = ok and ts_ranges or nil
+          end
+
+          -- Level 3: 回退至 selector 的第二 Provider, 即 indent
+          if not ranges or #ranges then
+            error("UfoFallbackException")
+          end
+
+          return ranges
+        end)
+      end
+
       opts.fold_virt_text_handler = custom_style_foldtext
+      opts.provider_selector = function(buffnr, filetype, buffertype)
+        -- Markdown 直接使用 Treesitter 折叠, 省略等待
+        if filetype == "markdown" or filetype == "markdown.mdx" then
+          return { "treesitter", "indent" }
+        end
+
+        return { folding_provider_lsp_then_treesitter, "indent" }
+      end
 
       require("ufo").setup(opts)
 
