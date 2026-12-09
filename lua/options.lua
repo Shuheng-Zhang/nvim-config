@@ -106,7 +106,7 @@ vim.g.inlay_hints = true
 
 -- 默认寄存器与系统剪贴板同步, 可直接与外部程序复制粘贴
 vim.schedule(function()
-	vim.opt.clipboard = "unnamedplus"
+  vim.opt.clipboard = "unnamedplus"
 end)
 
 -- 配置折叠视图
@@ -118,28 +118,28 @@ opt.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "glob
 
 -- 全局诊断(Diagnostic)配置
 local diagnostic_icons = {
-	ERROR = "󰅚 ",
-	WARN = "󰀪 ",
-	INFO = "󰋽 ",
-	HINT = "󰌶 ",
+  ERROR = "󰅚 ",
+  WARN = "󰀪 ",
+  INFO = "󰋽 ",
+  HINT = "󰌶 ",
 }
 vim.diagnostic.config({
-	severity_sort = true,
-	float = { border = "rounded", source = "if_many" },
-	-- underline = { severity = vim.diagnostic.severity.ERROR },
-	signs = vim.g.have_nerd_font and {
-		text = {
-			[vim.diagnostic.severity.ERROR] = diagnostic_icons.ERROR,
-			[vim.diagnostic.severity.WARN] = diagnostic_icons.WARN,
-			[vim.diagnostic.severity.INFO] = diagnostic_icons.INFO,
-			[vim.diagnostic.severity.HINT] = diagnostic_icons.HINT,
-		},
-	} or {},
-	virtual_text = {
-		source = "if_many",
-		severity = { min = vim.diagnostic.severity.ERROR },
-		spacing = 2,
-	},
+  severity_sort = true,
+  float = { border = "rounded", source = "if_many" },
+  -- underline = { severity = vim.diagnostic.severity.ERROR },
+  signs = vim.g.have_nerd_font and {
+    text = {
+      [vim.diagnostic.severity.ERROR] = diagnostic_icons.ERROR,
+      [vim.diagnostic.severity.WARN] = diagnostic_icons.WARN,
+      [vim.diagnostic.severity.INFO] = diagnostic_icons.INFO,
+      [vim.diagnostic.severity.HINT] = diagnostic_icons.HINT,
+    },
+  } or {},
+  virtual_text = {
+    source = "if_many",
+    severity = { min = vim.diagnostic.severity.ERROR },
+    spacing = 2,
+  },
 })
 
 -- 将 Mason 加入 Neovim 环境变量

@@ -13,13 +13,13 @@ return {
     },
     config = function(_, opts)
       local wk = require("which-key")
-      local key_groups = require('keymap').key_groups
+      local key_groups = require("keymap").key_groups
 
       -- 添加键位组
       wk.add(key_groups)
 
       -- 应用配置
       wk.setup(opts)
-    end
-  }
+    end,
+  },
 }

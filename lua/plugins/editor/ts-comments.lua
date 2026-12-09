@@ -3,9 +3,9 @@
 -- ================================
 
 return {
-	{
-		"folke/ts-comments.nvim",
-		opts = {},
-		event = { "BufReadPost", "BufNewFile" },
-	},
+  {
+    "folke/ts-comments.nvim",
+    opts = {},
+    event = { "BufReadPost", "BufNewFile" },
+  },
 }

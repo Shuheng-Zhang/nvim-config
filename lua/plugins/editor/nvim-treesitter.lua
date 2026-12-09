@@ -44,61 +44,61 @@
 
 return {
   {
-		"nvim-treesitter/nvim-treesitter",
-		build = ":TSUpdate",
-		event = { "BufReadPre", "BufNewFile" },
-		config = function()
+    "nvim-treesitter/nvim-treesitter",
+    build = ":TSUpdate",
+    event = { "BufReadPre", "BufNewFile" },
+    config = function()
       local ensure_installed = {
         "bash",
-	      "c",
-	      "lua",
-	      "luadoc",
-	      "vim",
-	      "vimdoc",
-	      "markdown",
-	      "markdown_inline",
+        "c",
+        "lua",
+        "luadoc",
+        "vim",
+        "vimdoc",
+        "markdown",
+        "markdown_inline",
       }
 
-			local nt = require("nvim-treesitter")
-			nt.setup({})
-			vim.schedule(function()
-				nt.install(ensure_installed)
-			end)
-		end,
-	},
+      local nt = require("nvim-treesitter")
+      nt.setup({})
+      vim.schedule(function()
+        nt.install(ensure_installed)
+      end)
+    end,
+  },
   {
-		"nvim-treesitter/nvim-treesitter-textobjects",
-		branch = "main",
-		event = { "BufNewFile", "BufReadPre" },
-		init = function()
-			vim.g.no_plugin_maps = true
-		end,
-		config = function()
-			local select = require("nvim-treesitter-textobjects.select")
-			local move = require("nvim-treesitter-textobjects.move")
-			vim.keymap.set({ "o", "x" }, "of", function()
-				select.select_textobject("@function.outer")
-			end)
-			vim.keymap.set({ "o", "x" }, "if", function()
-				select.select_textobject("@function.inner")
-			end)
-			vim.keymap.set({ "o", "x" }, "oc", function()
-				select.select_textobject("@class.outer")
-			end)
-			vim.keymap.set({ "o", "x" }, "ic", function()
-				select.select_textobject("@class.inner")
-			end)
-			vim.keymap.set("n", "]f", function()
-				move.goto_next_start("@function.outer")
-			end)
-			vim.keymap.set("n", "[f", function()
-				move.goto_previous_start("@function.outer")
-			end)
-		end,
-	},
+    "nvim-treesitter/nvim-treesitter-textobjects",
+    branch = "main",
+    event = { "BufNewFile", "BufReadPre" },
+    init = function()
+      vim.g.no_plugin_maps = true
+    end,
+    config = function()
+      local select = require("nvim-treesitter-textobjects.select")
+      local move = require("nvim-treesitter-textobjects.move")
+      vim.keymap.set({ "o", "x" }, "of", function()
+        select.select_textobject("@function.outer")
+      end)
+      vim.keymap.set({ "o", "x" }, "if", function()
+        select.select_textobject("@function.inner")
+      end)
+      vim.keymap.set({ "o", "x" }, "oc", function()
+        select.select_textobject("@class.outer")
+      end)
+      vim.keymap.set({ "o", "x" }, "ic", function()
+        select.select_textobject("@class.inner")
+      end)
+      vim.keymap.set("n", "]f", function()
+        move.goto_next_start("@function.outer")
+      end)
+      vim.keymap.set("n", "[f", function()
+        move.goto_previous_start("@function.outer")
+      end)
+    end,
+  },
   {
-		"nvim-treesitter/nvim-treesitter-context",
-		event = { "BufReadPost", "BufNewFile" },
-		opts = {},
-	},
+    "nvim-treesitter/nvim-treesitter-context",
+    event = { "BufReadPost", "BufNewFile" },
+    opts = {},
+  },
 }

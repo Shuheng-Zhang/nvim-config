@@ -17,66 +17,66 @@
 -- ================================
 
 return {
-	{
-		"folke/todo-comments.nvim",
-		dependencies = { "nvim-lua/plenary.nvim" },
-		event = { "BufReadPost", "BufNewFile" },
-		opts = {
-			keywords = {
-				TODO = {
-					icon = " ",
-				},
-				ERROR = {
-					icon = " ",
-					color = "error",
-					alt = { "ISSUE", "CRASH" },
-				},
-				BUG = {
-					icon = " ",
-					color = "error",
-					alt = {},
-				},
-				TEST = {
-					icon = "󱖫 ",
-					color = "test",
-					alt = { "TESTING" },
-				},
-				PERF = {
-					color = "perf",
-				},
-				HACK = {
-					color = "hack",
-				},
-				FIX = {
-					icon = "󰖷 ",
-					color = "fix",
-					alt = { "FIXED" },
-				},
-			},
-			colors = {
-				perf = { "#CBA6F8" },
-				test = { "#A6E3A2" },
-				fix = { "#94E2D6" },
-				hack = { "#F5C2E8" },
-			},
-		},
-		keys = {
-			{
-				"<leader>xt",
-				function()
-					-- "<cmd>TodoQuickFix<cr>"
-					pcall(Snacks.picker.todo_comments)
-				end,
-				desc = "TODOs",
-			},
-			{
-				"<leader>xT",
-				function()
-					-- "<cmd>TodoQuickFix<cr>"
-					pcall(Snacks.picker.todo_comments, { keywords = { "FIX", "BUG", "ERROR" } })
-				end,
-				desc = "ERROR/BUG/FIX",
-			},
-		},
-	},
+  {
+    "folke/todo-comments.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    event = { "BufReadPost", "BufNewFile" },
+    opts = {
+      keywords = {
+        TODO = {
+          icon = " ",
+        },
+        ERROR = {
+          icon = " ",
+          color = "error",
+          alt = { "ISSUE", "CRASH" },
+        },
+        BUG = {
+          icon = " ",
+          color = "error",
+          alt = {},
+        },
+        TEST = {
+          icon = "󱖫 ",
+          color = "test",
+          alt = { "TESTING" },
+        },
+        PERF = {
+          color = "perf",
+        },
+        HACK = {
+          color = "hack",
+        },
+        FIX = {
+          icon = "󰖷 ",
+          color = "fix",
+          alt = { "FIXED" },
+        },
+      },
+      colors = {
+        perf = { "#CBA6F8" },
+        test = { "#A6E3A2" },
+        fix = { "#94E2D6" },
+        hack = { "#F5C2E8" },
+      },
+    },
+    keys = {
+      {
+        "<leader>xt",
+        function()
+          -- "<cmd>TodoQuickFix<cr>"
+          pcall(Snacks.picker.todo_comments)
+        end,
+        desc = "TODOs",
+      },
+      {
+        "<leader>xT",
+        function()
+          -- "<cmd>TodoQuickFix<cr>"
+          pcall(Snacks.picker.todo_comments, { keywords = { "FIX", "BUG", "ERROR" } })
+        end,
+        desc = "ERROR/BUG/FIX",
+      },
+    },
+  },
 }

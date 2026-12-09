@@ -8,73 +8,73 @@
 -- ==========================================
 
 return {
-	{
-		"WhoIsSethDaniel/mason-tool-installer.nvim",
-		event = "VimEnter",
-		dependencies = {
-			{
-				"mason-org/mason.nvim",
-				cmd = { "Mason" },
-				event = { "BufReadPre" },
-				opts = {
-					ui = {
-						icons = {
-							package_installed = "",
-							package_pending = "",
-							package_uninstalled = "",
-						},
-						border = "rounded",
-						backdrop = 80,
-					},
-					-- PATH = "skip",
-				},
-			},
-		},
+  {
+    "WhoIsSethDaniel/mason-tool-installer.nvim",
+    event = "VimEnter",
+    dependencies = {
+      {
+        "mason-org/mason.nvim",
+        cmd = { "Mason" },
+        event = { "BufReadPre" },
+        opts = {
+          ui = {
+            icons = {
+              package_installed = "",
+              package_pending = "",
+              package_uninstalled = "",
+            },
+            border = "rounded",
+            backdrop = 80,
+          },
+          -- PATH = "skip",
+        },
+      },
+    },
 
-		opts = {
-			ensure_installed = {
-				-- Lua
-				"lua-language-server",
-				"stylua",
+    opts = {
+      ensure_installed = {
+        -- Lua
+        "lua-language-server",
+        "stylua",
 
-				-- bash
-				"bash-language-server",
-				"shfmt",
-				"shellcheck",
+        -- bash
+        "bash-language-server",
+        "shfmt",
+        "shellcheck",
 
-				-- json
-				"json-lsp",
+        -- json
+        "json-lsp",
 
-				-- Java
-				-- "jdtls",
-				-- "java-debug-adapter",
-				-- "java-test",
-				-- "vscode-spring-boot-tools",
-				-- "google-java-format", -- formatter
+        -- Java
+        -- "jdtls",
+        -- "java-debug-adapter",
+        -- "java-test",
+        -- "vscode-spring-boot-tools",
+        -- "google-java-format", -- formatter
 
-				-- Docker, docker-compose
-				"docker-language-server",
-				"dockerfmt",
+        -- Docker, docker-compose
+        "docker-language-server",
+        "dockerfmt",
 
-				-- xml
-				"lemminx",
+        -- xml
+        "lemminx",
 
-				-- yaml
-				"yaml-language-server",
-				"yamllint",
+        -- yaml
+        "yaml-language-server",
+        "yamllint",
 
-				-- markdown
-				"marksman",
-				"markdownlint-cli2",
+        -- markdown
+        "marksman",
+        "markdownlint-cli2",
 
-				-- Rust
-				"rust-analyzer",
-				"codelldb",
-				"taplo",
+        -- Rust
+        "rust-analyzer",
+        "codelldb",
+        "taplo",
 
-				"prettierd",
-				"hadolint",
-			},
-		},
-	},
+        "prettierd",
+        "hadolint",
+      },
+    },
+  },
 }
