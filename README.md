@@ -87,7 +87,7 @@ Neovim 自 `0.12` 版本提供了内置的插件管理 **vim.pack**, 但 `vim.pa
 
 - `better-escape.nvim` : 使用 `jj` 或 `jk` 快捷键快速从 **INSERT** 模式切换到 **NORMAL** 模式
 - `git 集成` : 整合 `gitsigns.nvim` 和 `diffview.nvim` 插件, 提供流畅的 Git 功能交互
-- `noice.nivm` : 增强 `命令行交互(cmdline)` 、`补全弹出菜单(popup_menu)` 和 `消息系统(UI Event)` 的 UI 和交互效果
+- `noice.nvim` : 增强 `命令行交互(cmdline)` 、`补全弹出菜单(popup_menu)` 和 `消息系统(UI Event)` 的 UI 和交互效果
 - `oil.nvim` : 提供 VIM-liked 模式的文件管理器
 - `snacks.nvim` : 组件化的UI增强功能, 包括但不限于 `输入系统(vim.ui.input/vim.ui.select)` , `通知系统(vim.notify)` , `UI效果` , `文件管理器` 等功能
 - `which-key.nvim` : 键位辅助提示
@@ -119,7 +119,7 @@ Neovim 自 `0.12` 版本提供了内置的插件管理 **vim.pack**, 但 `vim.pa
 - 使用 `blink.cmp` 作为自动完成(Auto-Completion) 实现
 - 使用 `blink-pairs` 实现自动符号匹配(Auto-Pairs)
 - 使用 `flash.nvim` 提供字符级别的快速查找和跳转能力
-- 使用 `render-markdown.nivm` 增强 `Markdown` 类型文本内容的渲染显示效果
+- 使用 `render-markdown.nvim` 增强 `Markdown` 类型文本内容的渲染显示效果
 
 > ⚠️ 注意:
 >
@@ -139,7 +139,7 @@ Neovim 自 `0.12` 版本提供了内置的插件管理 **vim.pack**, 但 `vim.pa
 
 方案集成了LSP相关扩展功能:
 
-- 使用 `mason.nvim` 和 `mason-install-tool.nvim` 对 `LSP`, `Linter`, `Formatter` 和 `DAP` 进行管理(搜索, 安装, 更新, 卸载等)
+- 使用 `mason.nvim` 和 `mason-tool-installer.nvim` 对 `LSP`, `Linter`, `Formatter` 和 `DAP` 进行管理(搜索, 安装, 更新, 卸载等)
 - 借助 `nvim-lspconfig` 为主流 LSP 提供开箱即用的默认配置, 并为特定LSP提供特殊配置; 同时配置了LSP相关功能的键位映射
 - 通过 `conform.nvim` 实现为不同类型语言提供相应的格式化支持
 - 使用 `nvim-lint` 实现为不同语言指定代码检查器的相关配置
