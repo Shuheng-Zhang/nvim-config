@@ -50,10 +50,10 @@ return {
     keys = {
       { "<leader>gf", "<CMD>DiffviewFileHistory %<CR>", desc = "Show Git History(Buffer)" },
       {
-        "<leader>df",
+        "<leader>gF",
         "<CMD>DiffviewFileHistory<CR>",
         mode = { "n", "x" },
-        desc = "Show Git History(Selected Lines)",
+        desc = "Show Git History",
       },
       { "<leader>gh", "<CMD>DiffviewOpen<CR>", desc = "Show all Diffs" },
       { "<leader>gx", "<CMD>DiffviewClose<CR>", desc = "Close DiffView" },
