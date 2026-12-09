@@ -12,6 +12,7 @@ return {
       popup = {
         border = "rounded",
       },
+      lsp = { enabled = true, actions = true, completion = true, hover = true, name = "crates" },
     },
     config = function(_, opts)
       require("crates").setup(opts)
