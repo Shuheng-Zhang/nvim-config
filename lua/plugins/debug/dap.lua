@@ -54,27 +54,6 @@ return {
 						mode = "v",
 						desc = "Evaluate Input",
 					},
-					{
-						"<leader>du",
-						function()
-							require("dapui").toggle()
-						end,
-						desc = "Toggle Debugger Panel",
-					},
-					{
-						"<leader>du",
-						function()
-							require("dapui").toggle()
-						end,
-						desc = "Toggle Debugger Panel",
-					},
-					{
-						"<leader>du",
-						function()
-							require("dapui").toggle()
-						end,
-						desc = "Toggle Debugger Panel",
-					},
 				},
 			},
 			{
@@ -161,14 +140,14 @@ return {
 				desc = "Terminate Session",
 			},
 			{
-				"<leader>qr",
+				"<leader>dr",
 				function()
 					require("dap").restart_frame()
 				end,
 				desc = "Restart",
 			},
 			{
-				"<leader>qR",
+				"<leader>dR",
 				function()
 					require("dap").repl.toggle()
 				end,
