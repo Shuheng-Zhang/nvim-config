@@ -60,6 +60,7 @@ M.key_groups = {
 	{ "<leader>b", group = "[B]uffer", icon = " " },
 	{ "<leader>d", group = "[D]ebug", icon = " " },
 	{ "<leader>f", group = "[F]inder", icon = " " },
+	{ "<leader>g", group = "[G]it", icon = " " },
 	{ "<leader>l", group = "[L]anguage Supports", icon = "󱐋 " },
 	{ "<leader>t", group = "[T]erminal", icon = " " },
 	{ "<leader>u", group = "[U]I", icon = " " },
