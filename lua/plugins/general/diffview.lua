@@ -51,7 +51,7 @@ return {
 			{ "<leader>gf", "<CMD>DiffviewFileHistory %<CR>", desc = "Show Git History(Buffer)" },
 			{
 				"<leader>df",
-				"<<CMD>DiffviewFileHistory<CR>",
+				"<CMD>DiffviewFileHistory<CR>",
 				mode = { "n", "x" },
 				desc = "Show Git History(Selected Lines)",
 			},
