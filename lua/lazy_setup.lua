@@ -30,7 +30,7 @@ require("lazy").setup({
     { import = "plugins.general" },
     { import = "plugins.editor" },
     { import = "plugins.lsp" },
-    { import = "plugins.lang_spec" },
+    { import = "plugins.lang" },
     { import = "plugins.debug" },
     { import = "plugins.misc" },
   },
