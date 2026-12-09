@@ -22,23 +22,24 @@ vim.opt.rtp:prepend(lazypath)
 -- 配置 lazy 插件管理器
 require("lazy").setup({
 	spec = {
-    -- 在此处加入需要引入的插件目录
-    -- eg. { import = "plugins.ui" }
+		-- 在此处加入需要引入的插件目录
+		-- eg. { import = "plugins.ui" }
 
-    -- UI相关插件
-    { import = "plugins.ui" },
-    { import = "plugins.general" },
-    { import = "plugins.editor" },
-    { import = "plugins.lsp" },
-    { import = "plugins.misc" },
-  },
+		-- UI相关插件
+		{ import = "plugins.ui" },
+		{ import = "plugins.general" },
+		{ import = "plugins.editor" },
+		{ import = "plugins.lsp" },
+		{ import = "plugins.lang_spec" },
+		{ import = "plugins.misc" },
+	},
 	ui = {
 		border = "rounded",
 		backdrop = 0,
 		install = { colorscheme = { "catppuccin" } },
 	},
-  -- 配置自动检查插件更新
+	-- 配置自动检查插件更新
 	checker = { enabled = false },
-  -- 配置事件通知
+	-- 配置事件通知
 	notify = false,
 })
