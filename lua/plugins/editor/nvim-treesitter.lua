@@ -57,6 +57,7 @@ return {
         "vimdoc",
         "markdown",
         "markdown_inline",
+        "rust",
       }
 
       local nt = require("nvim-treesitter")
