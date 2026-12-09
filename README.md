@@ -12,6 +12,7 @@
 - `ripgrep`
 - `fzf`
 - `C/C++ Compiler` , **GCC** 或 **clang**
+- `Rust toolchain`
 
 ## 全局设定
 
@@ -63,7 +64,7 @@ Neovim 自 `0.12` 版本提供了内置的插件管理 **vim.pack**, 但 `vim.pa
 
 - 不支持自动依赖加载
 - 不支持懒加载
-- 不支持自动更新
+- 不支持自动检查更新
 
 虽然社区有 **lz.n** 这种专门处理懒加载的插件, 但在易用性上仍不如使用 `lazy.nvim` 方便.
 
@@ -93,7 +94,7 @@ Neovim 自 `0.12` 版本提供了内置的插件管理 **vim.pack**, 但 `vim.pa
 
 上述插件位于 `lua/plugins/general/*` 目录内.
 
-> 💡 INFO:
+> 💡 信息:
 >
 > 在 Neovim 中, 有多套不同的消息交互机制:
 >
@@ -152,6 +153,26 @@ Neovim 自 `0.12` 版本提供了内置的插件管理 **vim.pack**, 但 `vim.pa
 > 通过 `mason` 安装了 LSP Server 后, 请创建 `ftplugin/<lang>.lua` 配置文件.
 >
 > 请配置文件中调用 `vim.lsp.enable("<lsp_name>")` 激活相应的 LSP. Neovim 会在识别文件类型后自动运行匹配的 LSP 并执行 `LspAttach` .
+
+### DAP 调试
+
+方案集成了 DAP 相关扩展功能:
+
+- `nvim-dap` : DAP 客户端, 负责 `调试会话`, `断点`, `单步执行` 等
+- `nvim-dap-ui` : 调试界面, 显示 `变量`, `调用栈`, `断点列表`, `REPL(Read-Eval-Print Loop)`
+- `nvim-dap-virtual-text` : 在代码编辑区域内联显示变量值
+
+> ⚠️ 注意:
+>
+> `nvim-dap` 只是调试协议客户端, 不包含调试器. 每种语言还需要安装对应的 Debug Adapter，并配置启动或附加调试的参数.
+
+> 💡 信息:
+>
+> **DAP(Debug Adapter Protocol)**: 调试适配器协议, 它是允许编辑器 或 IDE 与各种调试器之间通过统一标准通信的协议.
+
+> 💡 信息:
+>
+> **REPL(Read-Eval-Print)**: 读取-求值-输出循环, 是一种允许使用者输入一行代码、立刻看到执行结果的交互式编程环境.
 
 ### 杂项
 
