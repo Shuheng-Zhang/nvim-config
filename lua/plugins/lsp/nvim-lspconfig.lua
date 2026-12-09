@@ -85,6 +85,48 @@ return {
 				end
 			end
 
+			-- LSP Buffer-Local 键位表
+			local lsp_mappings = {
+				{ "<leader>la", vim.lsp.buf.code_action, "Code Actions", { "n", "x" } },
+				{ "<leader>lc", vim.lsp.codelens.run, "CodeLens Run", { "n" } },
+				{ "<leader>ld", via_snacks("lsp_definitions", vim.lsp.buf.definition), "Definitions", { "n" } },
+				{
+					"<leader>lD",
+					via_snacks("lsp_type_definitions", vim.lsp.buf.type_definition),
+					"Type Definitions",
+					{ "n" },
+				},
+				{ "<leader>le", via_snacks("lsp_declarations", vim.lsp.buf.declaration), "Goto Declarations", { "n" } },
+				{ "<leader>lf", via_conform(), "Format Code", { "n" } },
+				{
+					"<leader>li",
+					via_snacks("lsp_implementations", vim.lsp.buf.implementation),
+					"Implementations",
+					{ "n" },
+				},
+				{ "<leader>ln", vim.lsp.buf.rename, "Rename", { "n" } },
+				{ "<leader>lr", via_snacks("lsp_references", vim.lsp.buf.references), "References", { "n" } },
+				{ "gd", via_snacks("lsp_definitions", vim.lsp.buf.definition), "Goto Definitions", { "n" } },
+				{ "gD", via_snacks("lsp_declarations", vim.lsp.buf.declaration), "Goto Declarations", { "n" } },
+				{
+					"gl",
+					function()
+						vim.diagnostic.open_float({ source = true, scope = "line" })
+					end,
+					"Show Full Diagnostic",
+					{ "n" },
+				},
+				{ "gO", via_snacks("lsp_symbols", vim.lsp.buf.document_symbol), "Goto Symbols(Buffer)", { "n" } },
+				{
+					"<leader>lS",
+					via_snacks("lsp_workspace_symbols", function()
+						vim.notify("Snacks picker not available", vim.log.levels.WARN)
+					end),
+					"Symbols(Workspace)",
+					{ "n" },
+				},
+			}
+
 			local lsp_attach_group = vim.api.nvim_create_augroup("lsp-attach", { clear = true })
 			vim.api.nvim_create_autocmd("LspAttach", {
 				group = lsp_attach_group,
@@ -102,43 +144,19 @@ return {
 						vim.lsp.inlay_hint.enable(show, { bufnr = event.buf })
 					end
 
+					--- vim.keymap 替身
+					--- @param key_mapping string 键位映射
+					--- @param func function | string 功能函数或命令
+					--- @param desc string 键位映射
+					--- @param mode string[] 键位模式
 					local keymap = function(key_mapping, func, desc, mode)
 						mode = mode or "n"
 						vim.keymap.set(mode, key_mapping, func, { buf = event.buf, desc = desc })
 					end
 
-					keymap("<leader>la", vim.lsp.buf.code_action, "Code Actions", { "n", "x" })
-					keymap("<leader>lc", vim.lsp.codelens.run, "CodeLens Run")
-					keymap("<leader>ld", via_snacks("lsp_definitions", vim.lsp.buf.definition), "Definitions")
-					keymap(
-						"<leader>lD",
-						via_snacks("lsp_type_definitions", vim.lsp.buf.type_definition),
-						"Type Definitions"
-					)
-					keymap("<leader>le", via_snacks("lsp_declarations", vim.lsp.buf.declaration), "Goto Declarations")
-					keymap("<leader>lf", via_conform(), "Format Code")
-					keymap(
-						"<leader>li",
-						via_snacks("lsp_implementations", vim.lsp.buf.implementation),
-						"Implementations"
-					)
-					keymap("<leader>ln", vim.lsp.buf.rename, "Rename")
-					keymap("<leader>lr", via_snacks("lsp_references", vim.lsp.buf.references), "References")
-
-					keymap("gd", via_snacks("lsp_definitions", vim.lsp.buf.definition), "Goto Definitions")
-					keymap("gD", via_snacks("lsp_declarations", vim.lsp.buf.declaration), "Goto Declarations")
-					keymap("gl", function()
-						vim.diagnostic.open_float({ source = true, scope = "line" })
-					end, "Show Full Diagnostic")
-					keymap("gO", via_snacks("lsp_symbols", vim.lsp.buf.document_symbol), "Goto Symbols(Buffer)")
-
-					keymap(
-						"<leader>lS",
-						via_snacks("lsp_workspace_symbols", function()
-							vim.notify("Snacks picker not available", vim.log.levels.WARN)
-						end),
-						"Symbols(Workspace)"
-					)
+					for _, key_mapping in ipairs(lsp_mappings) do
+						keymap(key_mapping[1], key_mapping[2], key_mapping[3], key_mapping[4])
+					end
 				end,
 			})
 
@@ -155,25 +173,8 @@ return {
 						return
 					end
 
-					local keys = {
-						{ { "n", "x" }, "<leader>la" },
-						{ "n", "<leader>lc" },
-						{ "n", "<leader>ld" },
-						{ "n", "<leader>lD" },
-						{ "n", "<leader>le" },
-						{ "n", "<leader>lf" },
-						{ "n", "<leader>li" },
-						{ "n", "<leader>ln" },
-						{ "n", "<leader>lr" },
-						{ "n", "<leader>lS" },
-						{ "n", "gd" },
-						{ "n", "gD" },
-						{ "n", "gl" },
-						{ "n", "gO" },
-					}
-
-					for _, key in ipairs(keys) do
-						pcall(vim.keymap.del, key[1], key[2], { buf = buf })
+					for _, key_mapping in ipairs(lsp_mappings) do
+						pcall(vim.keymap.del, key_mapping[4], key_mapping[1], { buf = buf })
 					end
 				end,
 			})
