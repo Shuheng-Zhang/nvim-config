@@ -10,14 +10,26 @@ return {
   },
   config = function()
     local lsp_names = ""
+
+    local function update_lsp_names(bufnr, detaching_id)
+      local names = {}
+      for _, client in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
+        if client.id ~= detaching_id then
+          names[#names + 1] = client.name
+        end
+      end
+      lsp_names = table.concat(names, ", ")
+    end
+
     vim.api.nvim_create_autocmd({ "LspAttach", "LspDetach", "BufEnter" }, {
       group = vim.api.nvim_create_augroup("lualine-lsp-indicated", { clear = true }),
-      callback = function()
-        local names = {}
-        for _, c in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
-          names[#names + 1] = c.name
+      callback = function(ev)
+        if ev.buf ~= vim.api.nvim_get_current_buf() then
+          return
         end
-        lsp_names = #names > 0 and (table.concat(names, ", ")) or ""
+
+        local detaching_id = ev.event == "LspDetach" and ev.data.client_id or nil
+        update_lsp_names(ev.buf, detaching_id)
       end,
     })
 
