@@ -176,18 +176,40 @@ end)
 
 ---------- Buffer ----------
 
--- 自动清理 "未命名[No Name]" Buffer
+--- 检查是否为未命名的空Buffer
+local function is_empty_unnamed_buffer(buf)
+  if not vim.api.nvim_buf_is_loaded(buf) then
+    return false
+  end
+
+  local bo = vim.bo[buf]
+  return bo.buftype == ""
+    and not bo.modified
+    and vim.api.nvim_buf_get_name(buf) == ""
+    and vim.api.nvim_buf_line_count(buf) == 1
+    and vim.api.nvim_buf_get_lines(buf, 0, 1, false)[1] == ""
+end
+
+-- 自动清理已经隐藏的空白未命名普通缓冲区
 vim.api.nvim_create_autocmd("BufHidden", {
   group = vim.api.nvim_create_augroup("wipe-empty-unnamed", { clear = true }),
+  desc = "Wipe empty unnamed buffer after they are hidden",
   callback = function(event)
     local b = event.buf
-    if vim.api.nvim_buf_get_name(b) ~= "" or vim.bo[b].modified or vim.bo[b].buftype ~= "" then
+
+    if not is_empty_unnamed_buffer(b) then
       return
     end
+
+    -- 等待 BufHidden 完成，再按执行时的状态判断缓冲区是否仍可删除
     vim.schedule(function()
-      if vim.api.nvim_buf_is_valid(b) and #vim.fn.win_findbuf(b) == 0 then
-        pcall(vim.api.nvim_buf_delete, b, { force = true }) -- 等价 bwipeout
+      if not is_empty_unnamed_buffer(b) or #vim.fn.win_findbuf(b) > 0 then
+        return
       end
+
+      -- 不强制删除 buffer, 保留对未保存修改内容的保护,
+      -- 删除失败时保留 buffer
+      pcall(vim.api.nvim_buf_delete, b, { force = false })
     end)
   end,
 })
