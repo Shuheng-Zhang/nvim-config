@@ -9,27 +9,39 @@ return {
     "nvim-tree/nvim-web-devicons",
   },
   config = function()
-    local lsp_names = ""
+    local lsp_status_by_buf = {}
 
-    local function update_lsp_names(bufnr, detaching_id)
+    local function lsp_status()
+      local bufnr = vim.api.nvim_get_current_buf()
+      local status = lsp_status_by_buf[bufnr]
+      if status ~= nil then
+        return status
+      end
+
       local names = {}
       for _, client in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
-        if client.id ~= detaching_id then
-          names[#names + 1] = client.name
-        end
+        names[#names + 1] = client.name
       end
-      lsp_names = table.concat(names, ", ")
+
+      status = #names > 0 and ("󱐋 " .. table.concat(names, ", ")) or "[NO_LSP]"
+      lsp_status_by_buf[bufnr] = status
+      return status
     end
 
-    vim.api.nvim_create_autocmd({ "LspAttach", "LspDetach", "BufEnter" }, {
-      group = vim.api.nvim_create_augroup("lualine-lsp-indicated", { clear = true }),
-      callback = function(ev)
-        if ev.buf ~= vim.api.nvim_get_current_buf() then
-          return
-        end
+    local lsp_indicator_group = vim.api.nvim_create_augroup("lualine-lsp-indicated", { clear = true })
 
-        local detaching_id = ev.event == "LspDetach" and ev.data.client_id or nil
-        update_lsp_names(ev.buf, detaching_id)
+    vim.api.nvim_create_autocmd({ "LspAttach", "LspDetach" }, {
+      group = lsp_indicator_group,
+      callback = vim.schedule_wrap(function(ev)
+        lsp_status_by_buf[ev.buf] = nil
+        require("lualine").refresh({ scope = "window", place = { "statusline" } })
+      end),
+    })
+
+    vim.api.nvim_create_autocmd("BufWipeout", {
+      group = lsp_indicator_group,
+      callback = function(ev)
+        lsp_status_by_buf[ev.buf] = nil
       end,
     })
 
@@ -76,13 +88,7 @@ return {
       symbols = { added = " ", modified = "󰛿 ", removed = " " }, -- changes diff symbols
     }
 
-    lm.lsp_servers = function()
-      if lsp_names and lsp_names ~= "" then
-        return "󱐋 " .. lsp_names
-      else
-        return "[NO_LSP]"
-      end
-    end
+    lm.lsp_servers = lsp_status
 
     require("lualine").setup({
       -- extensions = { "oil", "toggleterm" },
