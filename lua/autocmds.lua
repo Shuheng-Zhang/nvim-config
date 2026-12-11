@@ -88,35 +88,78 @@ end
 
 local view_agroup = vim.api.nvim_create_augroup("presistent-views", { clear = true })
 
--- 自动命令, 当 Buffer 关闭时保存折叠视图
-vim.api.nvim_create_autocmd("BufWinLeave", {
+local function get_view_window(buf)
+  if vim.bo[buf].buftype ~= "" or vim.api.nvim_buf_get_name(buf) == "" then
+    return
+  end
+
+  local win = vim.api.nvim_get_current_win()
+  if vim.api.nvim_win_get_buf(win) ~= buf then
+    win = vim.fn.win_findbuf(buf)[1]
+  end
+  if not win or not vim.api.nvim_win_is_valid(win) then
+    return
+  end
+
+  local wo = vim.wo[win][0]
+  if wo.diff or wo.foldmethod == "diff" then
+    return
+  end
+
+  local diffview = package.loaded["diffview.lib"]
+  if diffview and diffview.tabpage_to_view(vim.api.nvim_win_get_tabpage(win)) then
+    return
+  end
+
+  return win
+end
+
+local fold_options = {
+  "foldexpr",
+  "foldmarker",
+  "foldignore",
+  "foldminlines",
+  "foldnestmax",
+  "foldmethod",
+  "foldlevel",
+  "foldenable",
+}
+
+-- 自动命令, 自动保存或恢复折叠视图
+vim.api.nvim_create_autocmd({ "BufWinEnter", "BufWinLeave" }, {
   group = view_agroup,
-  pattern = "*",
-  callback = function()
-    -- ignore buffer buffers  of these types
-    local buftype = vim.bo.buftype
-    if buftype == "terminal" or buftype == "prompt" or buftype == "nofile" then
+  desc = "Save and restore view of ordinary file windows",
+  callback = function(ev)
+    local win = get_view_window(ev.buf)
+    if not win then
       return
     end
 
-    -- save views
-    vim.cmd("silent! mkview")
-  end,
-})
+    vim.api.nvim_win_call(win, function()
+      if ev.event == "BufWinLeave" then
+        vim.cmd("silent! mkview")
+        return
+      end
 
--- 自动命令, 当 Buffer 加载时自动恢复折叠
-vim.api.nvim_create_autocmd("BufWinEnter", {
-  group = view_agroup,
-  pattern = "*",
-  callback = function()
-    -- ignore buffer buffers  of these types
-    local buftype = vim.bo.buftype
-    if buftype == "terminal" or buftype == "prompt" or buftype == "nofile" then
-      return
-    end
+      local wo = vim.wo[win][0]
+      local original = {}
+      for _, option in ipairs(fold_options) do
+        original[option] = wo[option]
+      end
 
-    -- load views
-    vim.cmd("silent! loadview")
+      vim.cmd("silent! loadview")
+
+      if wo.foldmethod == "diff" then
+        for _, option in ipairs(fold_options) do
+          wo[option] = original[option]
+        end
+      end
+
+      local ft = vim.bo[ev.buf].filetype
+      if (ft == "markdown" or ft == "markdown.mdx") and wo.foldlevel == 0 then
+        wo.foldlevel = 99
+      end
+    end)
   end,
 })
 
