@@ -37,8 +37,8 @@ require("lazy").setup({
   ui = {
     border = "rounded",
     backdrop = 0,
-    install = { colorscheme = { "catppuccin" } },
   },
+  install = { colorscheme = { "catppuccin" } },
   -- 配置自动检查插件更新
   checker = { enabled = false },
   -- 配置事件通知
