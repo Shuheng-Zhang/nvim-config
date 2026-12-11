@@ -135,7 +135,7 @@ return {
           end
 
           -- Level 3: 回退至 selector 的第二 Provider, 即 indent
-          if not ranges or #ranges then
+          if not ranges or #ranges == 0 then
             error("UfoFallbackException")
           end
 
@@ -153,37 +153,79 @@ return {
         return { folding_provider_lsp_then_treesitter, "indent" }
       end
 
-      require("ufo").setup(opts)
+      local ufo = require("ufo")
+      ufo.setup(opts)
+
+      local fold = require("ufo.fold")
+      local folding_method = "textDocument/foldingRange"
+      local pending_refresh = {}
+
+      --- 统一的折叠刷新
+      ---
+      --- @param bufnr number Buffer ID
+      local function request_fold_refresh(bufnr)
+        if not vim.api.nvim_buf_is_loaded(bufnr) or not ufo.hasAttached(bufnr) then
+          return false, "UFO is not attached to this buffer."
+        end
+
+        local fb = fold.get(bufnr)
+        if not fb then
+          return false, "UFO fold state is not initialized."
+        end
+        if fb.status == "stop" then
+          return false, "UFO fold updates are paused. Run :UfoEnableFold to resume."
+        end
+
+        -- enableFold 会重新走 provider，并可能异步应用折叠
+        ufo.enableFold(bufnr)
+        return true
+      end
 
       -- 自动命令, 在 LSP foldingRange 就绪后切换 provider
       vim.api.nvim_create_autocmd("LspAttach", {
         group = vim.api.nvim_create_augroup("lsp-attach-ufo", { clear = true }),
-        callback = function(event)
-          local client = vim.lsp.get_client_by_id(event.data.client_id)
-          if not client or not vim.tbl_get(client.server_capabilities, "foldingRangeProvider") then
+        desc = "Refresh UFO folds when a folding-capable LSP attaches",
+        callback = function(ev)
+          local bufnr = ev.buf
+          local client = vim.lsp.get_client_by_id(ev.data.client_id)
+          if not client or not client:supports_method(folding_method, bufnr) or pending_refresh[bufnr] then
             return
           end
-          vim.defer_fn(function()
-            if require("ufo").hasAttached(event.buf) then
-              local fb = require("ufo.fold").get(event.buf)
-              if fb and fb.selectedProvider ~= "lsp" then
-                require("ufo").enableFold(event.buf)
-              end
+
+          -- 同一轮事件循环内，同一个缓冲区只提交一次更新
+          pending_refresh[bufnr] = true
+          vim.schedule(function()
+            pending_refresh[bufnr] = nil
+            if not vim.api.nvim_buf_is_loaded(bufnr) then
+              return
             end
-          end, 500)
+
+            local ft = vim.bo[bufnr].filetype
+
+            -- Markdown 类型使用 Tree-sitter 折叠,
+            -- 无需触发基于 LSP 的折叠刷新
+            if ft == "markdown" or ft == "markdown.mdx" then
+              return
+            end
+
+            -- 在 LSP 启动后(挂载到Buffer后), 重新核对折叠能力, 处理客户端已退出的问题
+            if #vim.lsp.get_clients({ bufnr = bufnr, method = folding_method }) > 0 then
+              request_fold_refresh(bufnr)
+            end
+          end)
         end,
       })
 
       -- 用户命令, 手动重建折叠
       vim.api.nvim_create_user_command("RefreshFold", function()
-        local fb = require("ufo.fold").get(0)
-        if fb and #fb.foldRanges == 0 and fb.status ~= "stop" then
-          vim.schedule(function()
-            require("ufo").enableFold(0)
-          end)
+        local ok, reason = request_fold_refresh(vim.api.nvim_get_current_buf())
+        if not ok then
+          vim.notify(reason, vim.log.levels.WARN)
+          return
         end
-        vim.notify("Fold states refreshed", vim.log.levels.INFO)
-      end, {})
+
+        vim.notify("Fold refresh requested", vim.log.levels.INFO)
+      end, { desc = "Request UFO fold refresh for the current buffer" })
     end,
   },
 }
