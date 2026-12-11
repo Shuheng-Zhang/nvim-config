@@ -30,14 +30,14 @@ return {
             return false
           end
 
-          -- 有 treesitter parser、LSP documentSymbol、markdown、terminal 时启用导航栏
-          return vim.bo[buf].bt == "terminal"
-            or vim.bo[buf].ft == "markdown"
-            or pcall(vim.treesitter.get_parser, buf)
-            or not vim.tbl_isempty(vim.lsp.get_clients({
-              bufnr = buf,
-              method = "textDocument/documentSymbol",
-            }))
+          -- 有 treesitter parser、LSP documentSymbol、markdown 时启用导航栏
+          if ft == "markdown" then
+            return true
+          end
+
+          local ok, parser = pcall(vim.treesitter.get_parser, buf)
+          return (ok and parser ~= nil)
+            or #vim.lsp.get_clients({ bufnr = buf, method = "textDocument/documentSymbol" }) > 0
         end,
       },
     },
