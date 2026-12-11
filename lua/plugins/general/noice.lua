@@ -33,7 +33,7 @@ return {
         view = "cmdline_popup",
       },
       -- 启用消息系统UI增强
-      message = {
+      messages = {
         enabled = true,
         -- 普通消息使用 mini
         view = "mini",
