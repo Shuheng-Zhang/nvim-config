@@ -62,13 +62,13 @@ return {
       --- @param truncate function content text truncate function
       local function custom_style_foldtext(virtText, lnum, endLnum, width, truncate)
         local newVirtText = {}
-        local suffix = string.rep(" ", 4) .. ("󰁂 %d lines(%d ~> %d)"):format(endLnum - lnum + 1, lnum, endLnum + 1)
+        local suffix = string.rep(" ", 2) .. ("󰁂 %d-%d · %dL"):format(lnum, endLnum + 1, endLnum - lnum + 1)
 
         local continerWidth = width - vim.fn.strdisplaywidth(suffix)
         -- 处理窄窗口
         if continerWidth < 12 then
           return {
-            { ("󰁂 %d lines"):format(endLnum - lnum + 1), "@character.special" },
+            { ("󰁂 %dL"):format(endLnum - lnum + 1), "@character.special" },
           }
         end
 
