@@ -62,20 +62,21 @@ return {
       --- @param truncate function content text truncate function
       local function custom_style_foldtext(virtText, lnum, endLnum, width, truncate)
         local newVirtText = {}
-        local suffix = string.rep(" ", 2) .. ("󰁂 %d-%d · %dL"):format(lnum, endLnum + 1, endLnum - lnum + 1)
+        local containerWidth = width - vim.fn.strdisplaywidth(suffix)
 
-        local continerWidth = width - vim.fn.strdisplaywidth(suffix)
-        -- 处理窄窗口
-        if continerWidth < 12 then
-          return {
-            { ("󰁂 %dL"):format(endLnum - lnum + 1), "@character.special" },
-          }
-        end
+        local range_lines = endLnum - lnum + 1
 
-        -- local sufWidth = vim.fn.strdisplaywidth(suffix)
+        local suffix = nil
+
+        -- 根据窗口宽度匹配标记
         --
-        -- -- main continer with
-        -- local continerWidth = width - sufWidth
+        -- 窗口宽度 <= 80 时仅显示折叠范围(开始行到结束行)的行数量
+        -- 窗口宽度 > 80 时将扩展显示行范围(开始行到结束行)
+        if containerWidth <= 80 then
+          suffix = string.rep(" ", 2) .. ("󰁂 %dL"):format(range_lines)
+        else
+          suffix = string.rep(" ", 2) .. ("󰁂 %d-%d · %dL"):format(lnum, endLnum + 1, range_lines)
+        end
 
         -- used with counter
         local curWidth = 0
@@ -83,21 +84,23 @@ return {
         for _, chunk in ipairs(virtText) do
           local chunkText = chunk[1]
           local chunkWidth = vim.fn.strdisplaywidth(chunkText)
-          if continerWidth > curWidth + chunkWidth then
+          if containerWidth > curWidth + chunkWidth then
             table.insert(newVirtText, chunk)
           else
-            chunkText = truncate(chunkText, continerWidth - curWidth)
+            chunkText = truncate(chunkText, containerWidth - curWidth)
             local hlGroup = chunk[2]
             table.insert(newVirtText, { chunkText, hlGroup })
             chunkWidth = vim.fn.strdisplaywidth(chunkText)
 
-            if curWidth + chunkWidth < continerWidth then
-              suffix = suffix .. (" "):rep(continerWidth - curWidth - chunkWidth)
+            if curWidth + chunkWidth < containerWidth then
+              suffix = suffix .. (" "):rep(containerWidth - curWidth - chunkWidth)
             end
             break
           end
           curWidth = curWidth + chunkWidth
         end
+
+        ------------ 自定义折叠行边框样式, 按需启用 ----------
 
         -- local suffix_arrow = ""
         -- table.insert(newVirtText, { suffix_arrow, "@comment.todo" })
@@ -109,6 +112,8 @@ return {
         -- end
 
         -- local resultSuffix = padding .. suffix
+
+        ------------ 自定义折叠行边框样式, 按需启用 ----------
 
         table.insert(newVirtText, { suffix, "@character.special" })
 
