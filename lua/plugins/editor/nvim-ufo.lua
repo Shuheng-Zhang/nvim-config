@@ -62,21 +62,22 @@ return {
       --- @param truncate function content text truncate function
       local function custom_style_foldtext(virtText, lnum, endLnum, width, truncate)
         local newVirtText = {}
-        local containerWidth = width - vim.fn.strdisplaywidth(suffix)
 
         local range_lines = endLnum - lnum + 1
 
-        local suffix = nil
+        local suffix
 
         -- 根据窗口宽度匹配标记
         --
         -- 窗口宽度 <= 80 时仅显示折叠范围(开始行到结束行)的行数量
         -- 窗口宽度 > 80 时将扩展显示行范围(开始行到结束行)
-        if containerWidth <= 80 then
+        if width <= 80 then
           suffix = string.rep(" ", 2) .. ("󰁂 %dL"):format(range_lines)
         else
           suffix = string.rep(" ", 2) .. ("󰁂 %d-%d · %dL"):format(lnum, endLnum + 1, range_lines)
         end
+
+        local containerWidth = width - vim.fn.strdisplaywidth(suffix)
 
         -- used with counter
         local curWidth = 0
