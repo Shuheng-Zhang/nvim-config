@@ -175,7 +175,7 @@ return {
         image = " ",
         custom = {
           jdt = { pattern = "^jdt", icon = " " },
-          web = { pattern = "^[http|https]", icon = "󰖟 " },
+          web = { pattern = "^https?://", icon = "󰖟 " },
           apple = { pattern = "apple%.com", icon = " " },
           discord = { pattern = "discord%.com", icon = "󰙯 " },
           github = { pattern = "github%.com", icon = "󰊤 " },
