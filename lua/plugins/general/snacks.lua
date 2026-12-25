@@ -36,6 +36,7 @@ return {
 
       -- ---------- 编辑器增强 ----------
       dim = { enabled = true }, -- 高对比度作用域
+      image = { enabled = true }, -- 启用图片显示支持, 需要终端支持, 如 Kitty, Ghostty, tmux 结合 allow-passthrough=on 等
       scroll = { enabled = true }, -- 平滑滚动
       scope = { enabled = true }, -- 基于 TreeSitter 或缩进的作用域检测
       statuscolumn = { -- 更好的状态列
